@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Jobs - JobTrack{% endblock %}
+{% block heading %}Jobs{% endblock %}
+{% block content %}
+<div class="panel">
+<div class="panel-head"><h2>Job Management</h2><button class="btn" onclick="openModal('jobModal')">+ Add Job</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Company</th><th>Job Title</th><th>Type</th><th>Salary</th><th>Posted</th><th>Action</th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+<td>{{ r.Job_ID }}</td><td>{{ r.Company_Name }}</td><td>{{ r.Job_Title }}</td><td>{{ r.Job_Type or '-' }}</td>
+<td>₹{{ "%.2f"|format(r.Salary) }}</td><td>{{ r.Posted_Date }}</td>
+<td><form method="post" action="{{ url_for('delete_job', id=r.Job_ID) }}" onsubmit="return confirmDelete()"><button class="danger-btn">Delete</button></form></td>
+</tr>{% else %}<tr><td colspan="7" class="empty">No jobs found.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+
+<div id="jobModal" class="modal"><div class="modal-box">
+<button class="close" onclick="closeModal('jobModal')">&times;</button><h2>Add Job</h2>
+<form method="post" action="{{ url_for('add_job') }}" class="form-grid">
+<input name="Job_ID" type="number" placeholder="Job ID" required>
+<select name="Company_ID" required><option value="">Select Company</option>{% for c in companies %}<option value="{{ c.Company_ID }}">{{ c.Company_Name }}</option>{% endfor %}</select>
+<input name="Job_Title" placeholder="Job Title" required>
+<input name="Job_Type" placeholder="Job Type e.g. Full Time">
+<input name="Salary" type="number" step="0.01" min="0" placeholder="Salary" required>
+<input name="Posted_Date" type="date" required>
+<button class="btn full">Add Job</button>
+</form></div></div>
+{% endblock %}

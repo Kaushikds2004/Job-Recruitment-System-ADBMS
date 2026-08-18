@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - JobTrack{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="cards">
+    <div class="card"><div class="icon">C</div><h3>Companies</h3><strong>{{ stats.companies }}</strong></div>
+    <div class="card"><div class="icon">J</div><h3>Jobs</h3><strong>{{ stats.jobs }}</strong></div>
+    <div class="card"><div class="icon">A</div><h3>Applicants</h3><strong>{{ stats.applicants }}</strong></div>
+    <div class="card"><div class="icon">AP</div><h3>Applications</h3><strong>{{ stats.applications }}</strong></div>
+    <div class="card"><div class="icon">I</div><h3>Interviews</h3><strong>{{ stats.interviews }}</strong></div>
+</div>
+
+<div class="panel">
+    <div class="panel-head"><h2>Recent Applications</h2><a class="btn" href="{{ url_for('applications') }}">View All</a></div>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>ID</th><th>Applicant</th><th>Job</th><th>Company</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+        <tr>
+            <td>{{ r.Application_ID }}</td><td>{{ r.Applicant_Name }}</td>
+            <td>{{ r.Job_Title }}</td><td>{{ r.Company_Name }}</td>
+            <td>{{ r.Apply_Date }}</td><td><span class="badge {{ r.Status|lower }}">{{ r.Status }}</span></td>
+        </tr>
+        {% else %}<tr><td colspan="6" class="empty">No applications found.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

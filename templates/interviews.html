@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Interviews - JobTrack{% endblock %}
+{% block heading %}Interviews{% endblock %}
+{% block content %}
+<div class="panel">
+<div class="panel-head"><h2>Interview Management</h2><button class="btn" onclick="openModal('interviewModal')">+ Schedule Interview</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Application</th><th>Applicant</th><th>Job</th><th>Date</th><th>Time</th><th>Result</th><th>Action</th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+<td>{{ r.Interview_ID }}</td><td>{{ r.Application_ID }}</td><td>{{ r.Applicant_Name }}</td><td>{{ r.Job_Title }}</td><td>{{ r.Interview_Date }}</td><td>{{ r.Interview_Time }}</td>
+<td><form method="post" action="{{ url_for('update_interview_result', id=r.Interview_ID) }}"><select name="Result" onchange="this.form.submit()">
+{% for s in ['Pending','Passed','Failed'] %}<option value="{{ s }}" {% if r.Result==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+</select></form></td>
+<td><form method="post" action="{{ url_for('delete_interview', id=r.Interview_ID) }}" onsubmit="return confirmDelete()"><button class="danger-btn">Delete</button></form></td>
+</tr>{% else %}<tr><td colspan="8" class="empty">No interviews found.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+
+<div id="interviewModal" class="modal"><div class="modal-box">
+<button class="close" onclick="closeModal('interviewModal')">&times;</button><h2>Schedule Interview</h2>
+<form method="post" action="{{ url_for('add_interview') }}" class="form-grid">
+<input name="Interview_ID" type="number" placeholder="Interview ID" required>
+<select name="Application_ID" required><option value="">Select Application</option>{% for a in applications %}<option value="{{ a.Application_ID }}">{{ a.Application_ID }} - {{ a.Applicant_Name }} - {{ a.Job_Title }}</option>{% endfor %}</select>
+<input name="Interview_Date" type="date" required>
+<input name="Interview_Time" type="time" required>
+<select name="Result"><option>Pending</option><option>Passed</option><option>Failed</option></select>
+<button class="btn full">Schedule Interview</button>
+</form></div></div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Companies - JobTrack{% endblock %}
+{% block heading %}Companies{% endblock %}
+{% block content %}
+<div class="panel">
+<div class="panel-head"><h2>Company Management</h2><button class="btn" onclick="openModal('companyModal')">+ Add Company</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Company Name</th><th>Location</th><th>Email</th><th>Phone</th><th>Action</th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+<td>{{ r.Company_ID }}</td><td>{{ r.Company_Name }}</td><td>{{ r.Location or '-' }}</td><td>{{ r.Email or '-' }}</td><td>{{ r.Phone or '-' }}</td>
+<td><form method="post" action="{{ url_for('delete_company', id=r.Company_ID) }}" onsubmit="return confirmDelete()"><button class="danger-btn">Delete</button></form></td>
+</tr>{% else %}<tr><td colspan="6" class="empty">No companies found.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+
+<div id="companyModal" class="modal"><div class="modal-box">
+<button class="close" onclick="closeModal('companyModal')">&times;</button><h2>Add Company</h2>
+<form method="post" action="{{ url_for('add_company') }}" class="form-grid">
+<input name="Company_ID" type="number" placeholder="Company ID" required>
+<input name="Company_Name" placeholder="Company Name" required>
+<input name="Location" placeholder="Location">
+<input name="Email" type="email" placeholder="Email">
+<input name="Phone" placeholder="Phone">
+<button class="btn full">Add Company</button>
+</form></div></div>
+{% endblock %}

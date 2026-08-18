@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Applicants - JobTrack{% endblock %}
+{% block heading %}Applicants{% endblock %}
+{% block content %}
+<div class="panel">
+<div class="panel-head"><h2>Applicant Management</h2><button class="btn" onclick="openModal('applicantModal')">+ Add Applicant</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Qualification</th><th>Skills</th><th>Action</th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+<td>{{ r.Applicant_ID }}</td><td>{{ r.Applicant_Name }}</td><td>{{ r.Email or '-' }}</td><td>{{ r.Phone or '-' }}</td>
+<td>{{ r.Qualification or '-' }}</td><td>{{ r.Skills or '-' }}</td>
+<td><form method="post" action="{{ url_for('delete_applicant', id=r.Applicant_ID) }}" onsubmit="return confirmDelete()"><button class="danger-btn">Delete</button></form></td>
+</tr>{% else %}<tr><td colspan="7" class="empty">No applicants found.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+
+<div id="applicantModal" class="modal"><div class="modal-box">
+<button class="close" onclick="closeModal('applicantModal')">&times;</button><h2>Add Applicant</h2>
+<form method="post" action="{{ url_for('add_applicant') }}" class="form-grid">
+<input name="Applicant_ID" type="number" placeholder="Applicant ID" required>
+<input name="Applicant_Name" placeholder="Applicant Name" required>
+<input name="Email" type="email" placeholder="Email">
+<input name="Phone" placeholder="Phone">
+<input name="Qualification" placeholder="Qualification">
+<input name="Skills" placeholder="Skills e.g. Python, SQL">
+<button class="btn full">Add Applicant</button>
+</form></div></div>
+{% endblock %}
