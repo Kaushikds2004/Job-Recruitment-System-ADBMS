@@ -1,15 +1,19 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import mysql.connector
 from mysql.connector import Error
+import os
 
 app = Flask(__name__)
-app.secret_key = "job-management-secret-key"
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "job-management-secret-key"
+)
 
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "Dsk@2798",
-    "database": "jobrecruitment"
+    "host": os.environ.get("DB_HOST", "localhost"),
+    "user": os.environ.get("DB_USER", "root"),
+    "password": os.environ.get("DB_PASSWORD", ""),
+    "database": os.environ.get("DB_NAME", "jobrecruitment")
 }
 
 def get_db():
