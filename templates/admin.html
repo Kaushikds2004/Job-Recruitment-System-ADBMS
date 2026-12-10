@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Master / Admin{% endblock %}
+
+{% block heading %}Master / Admin Management{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h3>Add New Admin</h3>
+
+    <form action="{{ url_for('add_admin') }}" method="POST">
+
+        <input type="text"
+               name="Admin_Name"
+               placeholder="Admin Name"
+               required>
+
+        <input type="text"
+               name="Username"
+               placeholder="Username"
+               required>
+
+        <input type="password"
+               name="Password"
+               placeholder="Password"
+               required>
+
+        <button type="submit">Add Admin</button>
+
+    </form>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h3>Admin Details</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Admin ID</th>
+                <th>Admin Name</th>
+                <th>Username</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for admin in rows %}
+
+            <tr>
+
+                <td>{{ admin.Admin_ID }}</td>
+
+                <td>
+                    <input type="text"
+                           id="name_{{ admin.Admin_ID }}"
+                           value="{{ admin.Admin_Name }}"
+                           required>
+                </td>
+
+                <td>
+                    <input type="text"
+                           id="username_{{ admin.Admin_ID }}"
+                           value="{{ admin.Username }}"
+                           required>
+                </td>
+
+                <td>
+
+                    <form action="{{ url_for('update_admin', id=admin.Admin_ID) }}"
+                          method="POST">
+
+                        <input type="hidden"
+                               name="Admin_Name"
+                               id="hidden_name_{{ admin.Admin_ID }}">
+
+                        <input type="hidden"
+                               name="Username"
+                               id="hidden_username_{{ admin.Admin_ID }}">
+
+                        <input type="hidden"
+                               name="Password"
+                               value="{{ admin.Password }}">
+
+                        <button type="submit"
+                                onclick="
+                                document.getElementById('hidden_name_{{ admin.Admin_ID }}').value =
+                                document.getElementById('name_{{ admin.Admin_ID }}').value;
+
+                                document.getElementById('hidden_username_{{ admin.Admin_ID }}').value =
+                                document.getElementById('username_{{ admin.Admin_ID }}').value;
+                                ">
+                            Update
+                        </button>
+
+                    </form>
+
+                </td>
+
+                <td>
+
+                    <form action="{{ url_for('delete_admin', id=admin.Admin_ID) }}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this admin?');">
+
+                        <button type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">
+                    No admin records found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

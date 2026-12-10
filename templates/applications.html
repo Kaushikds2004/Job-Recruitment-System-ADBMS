@@ -1,28 +1,309 @@
 {% extends "base.html" %}
-{% block title %}Applications - JobTrack{% endblock %}
-{% block heading %}Applications{% endblock %}
-{% block content %}
-<div class="panel">
-<div class="panel-head"><h2>Application Management</h2><button class="btn" onclick="openModal('applicationModal')">+ New Application</button></div>
-<div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>Job</th><th>Company</th><th>Applicant</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-<tbody>{% for r in rows %}<tr>
-<td>{{ r.Application_ID }}</td><td>{{ r.Job_Title }}</td><td>{{ r.Company_Name }}</td><td>{{ r.Applicant_Name }}</td><td>{{ r.Apply_Date }}</td>
-<td><form method="post" action="{{ url_for('update_application_status', id=r.Application_ID) }}"><select name="Status" onchange="this.form.submit()">
-{% for s in ['Applied','Shortlisted','Selected','Rejected'] %}<option value="{{ s }}" {% if r.Status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
-</select></form></td>
-<td><form method="post" action="{{ url_for('delete_application', id=r.Application_ID) }}" onsubmit="return confirmDelete()"><button class="danger-btn">Delete</button></form></td>
-</tr>{% else %}<tr><td colspan="7" class="empty">No applications found.</td></tr>{% endfor %}</tbody>
-</table></div></div>
 
-<div id="applicationModal" class="modal"><div class="modal-box">
-<button class="close" onclick="closeModal('applicationModal')">&times;</button><h2>New Application</h2>
-<form method="post" action="{{ url_for('add_application') }}" class="form-grid">
-<input name="Application_ID" type="number" placeholder="Application ID" required>
-<select name="Job_ID" required><option value="">Select Job</option>{% for j in jobs %}<option value="{{ j.Job_ID }}">{{ j.Job_ID }} - {{ j.Job_Title }}</option>{% endfor %}</select>
-<select name="Applicant_ID" required><option value="">Select Applicant</option>{% for a in applicants %}<option value="{{ a.Applicant_ID }}">{{ a.Applicant_ID }} - {{ a.Applicant_Name }}</option>{% endfor %}</select>
-<input name="Apply_Date" type="date" required>
-<select name="Status"><option>Applied</option><option>Shortlisted</option><option>Selected</option><option>Rejected</option></select>
-<button class="btn full">Add Application</button>
-</form></div></div>
+{% block title %}Applications - JobTrack{% endblock %}
+
+{% block heading %}Applications{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <div class="panel-head">
+
+        <h2>Application Management</h2>
+
+        <button
+            class="btn"
+            onclick="openModal('applicationModal')"
+        >
+            + New Application
+        </button>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Applicant</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for r in rows %}
+
+                <tr>
+
+                    <td>
+                        {{ r.Application_ID }}
+                    </td>
+
+
+                    <td>
+                        {{ r.Job_Title }}
+                    </td>
+
+
+                    <td>
+                        {{ r.Company_Name }}
+                    </td>
+
+
+                    <td>
+                        {{ r.Applicant_Name }}
+                    </td>
+
+
+                    <td>
+                        {{ r.Apply_Date }}
+                    </td>
+
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('update_application_status', id=r.Application_ID) }}"
+                        >
+
+                            <select
+                                name="Status"
+                                onchange="this.form.submit()"
+                            >
+
+                                <option
+                                    value="Applied"
+                                    {% if r.Status|string == 'Applied' %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Applied
+                                </option>
+
+
+                                <option
+                                    value="Shortlisted"
+                                    {% if r.Status|string == 'Shortlisted' %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Shortlisted
+                                </option>
+
+
+                                <option
+                                    value="Selected"
+                                    {% if r.Status|string == 'Selected' %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Selected
+                                </option>
+
+
+                                <option
+                                    value="Rejected"
+                                    {% if r.Status|string == 'Rejected' %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Rejected
+                                </option>
+
+                            </select>
+
+                        </form>
+
+                    </td>
+
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_application', id=r.Application_ID) }}"
+                            onsubmit="return confirmDelete()"
+                        >
+
+                            <button
+                                type="submit"
+                                class="danger-btn"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty"
+                    >
+                        No applications found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     NEW APPLICATION MODAL
+     ===================================================== -->
+
+<div
+    id="applicationModal"
+    class="modal"
+>
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('applicationModal')"
+        >
+            &times;
+        </button>
+
+
+        <h2>
+            New Application
+        </h2>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('add_application') }}"
+            class="form-grid"
+        >
+
+            <input
+                name="Application_ID"
+                type="number"
+                placeholder="Application ID"
+                required
+            >
+
+
+            <select
+                name="Job_ID"
+                required
+            >
+
+                <option value="">
+                    Select Job
+                </option>
+
+                {% for j in jobs %}
+
+                <option value="{{ j.Job_ID }}">
+
+                    {{ j.Job_ID }} -
+                    {{ j.Job_Title }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <select
+                name="Applicant_ID"
+                required
+            >
+
+                <option value="">
+                    Select Applicant
+                </option>
+
+                {% for a in applicants %}
+
+                <option value="{{ a.Applicant_ID }}">
+
+                    {{ a.Applicant_ID }} -
+                    {{ a.Applicant_Name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <input
+                name="Apply_Date"
+                type="date"
+                required
+            >
+
+
+            <select
+                name="Status"
+                required
+            >
+
+                <option value="Applied">
+                    Applied
+                </option>
+
+                <option value="Shortlisted">
+                    Shortlisted
+                </option>
+
+                <option value="Selected">
+                    Selected
+                </option>
+
+                <option value="Rejected">
+                    Rejected
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                class="btn full"
+            >
+                Add Application
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
 {% endblock %}
